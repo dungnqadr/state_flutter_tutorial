@@ -1,10 +1,12 @@
+import 'package:bloc_tutorial/bloc/auth_bloc.dart';
 import 'package:bloc_tutorial/widgets/gradient_button.dart';
 import 'package:bloc_tutorial/widgets/login_field.dart';
 import 'package:bloc_tutorial/widgets/social_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -44,7 +46,16 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 15),
               LoginField(hintText: 'Password', controller: passwordController),
               const SizedBox(height: 20),
-              const GradientButton(),
+              GradientButton(
+                onPressed: () {
+                  context.read<AuthBloc>().add(
+                    OnLoginButtonPressed(
+                      email: emailController.text.trim(),
+                      password: passwordController.text.trim(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
