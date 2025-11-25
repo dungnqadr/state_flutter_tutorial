@@ -1,15 +1,14 @@
-import 'package:bloc_tutorial/bloc/counter_bloc.dart';
-import 'package:bloc_tutorial/inc_dec_page.dart';
+import 'package:bloc_tutorial/riverpod/riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class MyHomePage extends StatelessWidget {
+class MyHomePage extends ConsumerWidget {
   const MyHomePage({super.key, required this.title});
 
   final String title;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -20,14 +19,9 @@ class MyHomePage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: .center,
           children: [
-            const Text('You have pushed the button this many times:'),
-            BlocBuilder<CounterBloc, int>(
-              builder: (context, counter) {
-                return Text(
-                  "$counter",
-                  style: Theme.of(context).textTheme.headlineMedium,
-                );
-              },
+            Text(
+              ref.watch(riverpodCounter).toString(),
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
           ],
         ),
@@ -37,16 +31,18 @@ class MyHomePage extends StatelessWidget {
         children: [
           FloatingActionButton(
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) {
-                    return IncDecPage();
-                  },
-                ),
-              );
+              ref.read(riverpodCounter.notifier).state++;
             },
             tooltip: 'Increment',
             child: const Icon(Icons.add),
+          ),
+
+          FloatingActionButton(
+            onPressed: () {
+              ref.read(riverpodCounter.notifier).state--;
+            },
+            tooltip: 'Decrement',
+            child: const Icon(Icons.remove),
           ),
         ],
       ),
