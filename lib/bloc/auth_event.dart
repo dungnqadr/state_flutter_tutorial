@@ -9,3 +9,5 @@ class OnLoginButtonPressed extends AuthEvent {
 
   OnLoginButtonPressed({required this.email, required this.password});
 }
+
+class OnLogoutButtonPressed extends AuthEvent {}
