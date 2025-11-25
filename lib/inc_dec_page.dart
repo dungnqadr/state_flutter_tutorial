@@ -1,29 +1,48 @@
-import 'package:bloc_tutorial/bloc/counter_bloc.dart';
+import 'package:bloc_tutorial/riverpod/riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class IncDecPage extends StatelessWidget {
-  const IncDecPage({super.key});
+class IncDecPage extends ConsumerWidget {
+  const IncDecPage({super.key, required this.title});
+
+  final String title;
 
   @override
-  Widget build(BuildContext context) {
-    final counterBloc = BlocProvider.of<CounterBloc>(context);
-
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+
+        title: Text(title),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: .center,
+          children: [
+            Text(
+              ref.watch(riverpodCounterModel).counter.toString(),
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+          ],
+        ),
+      ),
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           FloatingActionButton(
-            onPressed: () => counterBloc.add(CounterIncremented()),
+            onPressed: () {
+              ref.read(riverpodCounterModel).addCounter();
+            },
             tooltip: 'Increment',
             child: const Icon(Icons.add),
           ),
-          SizedBox(height: 10.0),
+
           FloatingActionButton(
-            onPressed: () => counterBloc.add(CounterDecremented()),
+            onPressed: () {
+              ref.read(riverpodCounterModel).removeCounter();
+            },
             tooltip: 'Decrement',
-            child: const Icon(Icons.minimize),
+            child: const Icon(Icons.remove),
           ),
         ],
       ),
